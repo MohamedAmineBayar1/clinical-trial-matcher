@@ -5,6 +5,9 @@ description = "Decision-support clinical trial matcher with criterion-level evid
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "google-genai>=1.0",
+    "langfuse>=2.0",
+    "openai>=1.30",
     "pydantic>=2.7,<3.0",
     "pydantic-settings>=2.2,<3.0",
 ]

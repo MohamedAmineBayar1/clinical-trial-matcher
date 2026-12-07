@@ -31,8 +31,8 @@ Synthetic Patient Text (later Synthea FHIR)
 
 ## Module Boundaries
 
-- `trial_matcher.config`: Environment-based settings (`DATABASE_URL`, LLM provider, optional Langfuse).
-- `trial_matcher.llm` *(Slice 1)*: Provider-agnostic `LLMClient` / `EmbeddingClient` protocol + versioned prompt loader.
+- `trial_matcher.config`: Environment-based settings (`DATABASE_URL`, LLM provider, optional Langfuse) and model price table (`estimate_cost_usd`).
+- `trial_matcher.llm`: Provider-agnostic `LLMClient` / `EmbeddingClient` protocols (`GeminiClient`, `OpenAICompatClient` for OpenRouter/local), shared structured-output retry loop with validation error feedback, versioned prompt loader (`prompts/<name>_v<N>.md`), and optional `LangfuseTracer` (`TracedLLMClient`).
 - `trial_matcher.ingest` & `trial_matcher.db` *(Slice 2)*: ClinicalTrials.gov API v2 client, Pydantic eligibility parser, SQLAlchemy + `pgvector` storage.
 - `trial_matcher.patient` & `trial_matcher.retrieval` *(Slices 3–4)*: Patient normalization, embedding-only baseline, hard filters + hybrid BM25/pgvector retrieval.
 - `trial_matcher.matching` *(Slice 5)*: LangGraph criterion evaluator, ranker, clinician question generator.
